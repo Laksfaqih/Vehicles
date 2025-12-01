@@ -21,6 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'is_active',
     ];
 
     /**
@@ -43,6 +45,29 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
+    }
+
+    // Relationships
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class, 'admin_id');
+    }
+
+    public function approvals()
+    {
+        return $this->hasMany(BookingApproval::class, 'approver_id');
+    }
+
+    // Helper methods
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isApprover()
+    {
+        return $this->role === 'approver';
     }
 }
