@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Booking extends Model
 {
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'booking_number',
@@ -31,8 +32,6 @@ class Booking extends Model
             'start_datetime' => 'datetime',
             'end_datetime' => 'datetime',
             'approved_at' => 'datetime',
-            'current_approval_level' => 'integer',
-            'required_approval_levels' => 'integer',
         ];
     }
 

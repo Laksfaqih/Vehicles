@@ -34,8 +34,59 @@
                     </x-slot>
 
                     <x-slot name="content">
+                        <!-- Quick Navigation for Admin -->
+                        @if(Auth::user()->role === 'admin')
+                            <div class="px-4 py-2 text-xs text-gray-400 dark:text-gray-500 uppercase">
+                                Quick Access
+                            </div>
+                            
+                            <x-dropdown-link :href="route('admin.bookings.index')">
+                                <div class="flex items-center">
+                                    <svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    {{ __('Bookings') }}
+                                </div>
+                            </x-dropdown-link>
+
+                            <x-dropdown-link :href="route('admin.bookings.create')">
+                                <div class="flex items-center">
+                                    <svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                    {{ __('Create Booking') }}
+                                </div>
+                            </x-dropdown-link>
+
+                            <div class="border-t border-gray-200 dark:border-gray-600 my-1"></div>
+                        @endif
+
+                        <!-- Quick Navigation for Approver -->
+                        @if(Auth::user()->role === 'approver')
+                            <div class="px-4 py-2 text-xs text-gray-400 dark:text-gray-500 uppercase">
+                                Quick Access
+                            </div>
+                            
+                            <x-dropdown-link :href="route('approver.approvals.index')">
+                                <div class="flex items-center">
+                                    <svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                    </svg>
+                                    {{ __('Pending Approvals') }}
+                                </div>
+                            </x-dropdown-link>
+
+                            <div class="border-t border-gray-200 dark:border-gray-600 my-1"></div>
+                        @endif
+
+                        <!-- Profile & Logout -->
                         <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
+                            <div class="flex items-center">
+                                <svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                {{ __('Profile') }}
+                            </div>
                         </x-dropdown-link>
 
                         <!-- Authentication -->
@@ -45,7 +96,12 @@
                             <x-dropdown-link :href="route('logout')"
                                     onclick="event.preventDefault();
                                                 this.closest('form').submit();">
-                                {{ __('Log Out') }}
+                                <div class="flex items-center">
+                                    <svg class="w-4 h-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                    </svg>
+                                    {{ __('Log Out') }}
+                                </div>
                             </x-dropdown-link>
                         </form>
                     </x-slot>
@@ -80,6 +136,34 @@
             </div>
 
             <div class="mt-3 space-y-1">
+                <!-- Quick Navigation for Admin -->
+                @if(Auth::user()->role === 'admin')
+                    <div class="px-4 py-2 text-xs text-gray-400 dark:text-gray-500 uppercase border-t border-gray-200 dark:border-gray-600 pt-3">
+                        Quick Access
+                    </div>
+                    
+                    <x-responsive-nav-link :href="route('admin.bookings.index')">
+                        {{ __('Bookings') }}
+                    </x-responsive-nav-link>
+
+                    <x-responsive-nav-link :href="route('admin.bookings.create')">
+                        {{ __('Create Booking') }}
+                    </x-responsive-nav-link>
+                @endif
+
+                <!-- Quick Navigation for Approver -->
+                @if(Auth::user()->role === 'approver')
+                    <div class="px-4 py-2 text-xs text-gray-400 dark:text-gray-500 uppercase border-t border-gray-200 dark:border-gray-600 pt-3">
+                        Quick Access
+                    </div>
+                    
+                    <x-responsive-nav-link :href="route('approver.approvals.index')">
+                        {{ __('Pending Approvals') }}
+                    </x-responsive-nav-link>
+                @endif
+
+                <div class="border-t border-gray-200 dark:border-gray-600 my-2"></div>
+
                 <x-responsive-nav-link :href="route('profile.edit')">
                     {{ __('Profile') }}
                 </x-responsive-nav-link>

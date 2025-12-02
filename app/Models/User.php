@@ -22,6 +22,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'approval_level',
         'is_active',
     ];
 
@@ -50,6 +51,11 @@ class User extends Authenticatable
     }
 
     // Relationships
+    public function adminBookings()
+    {
+        return $this->hasMany(Booking::class, 'admin_id');
+    }
+    
     public function bookings()
     {
         return $this->hasMany(Booking::class, 'admin_id');
