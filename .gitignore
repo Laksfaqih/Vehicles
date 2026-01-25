@@ -23,3 +23,8 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 opencode.json
+
+# Docker
+docker-compose.override.yml
+/backups
+database/database.sqlite

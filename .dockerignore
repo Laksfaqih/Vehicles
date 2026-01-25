@@ -1,0 +1,47 @@
+# Dependencies
+/node_modules
+/vendor
+
+# Environment files
+.env
+.env.backup
+.env.production
+
+# IDE
+/.vscode
+/.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+/public/hot
+/public/storage
+/public/build
+
+# Storage
+/storage/*.key
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+# Testing
+.phpunit.result.cache
+/coverage
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+!DEPLOYMENT.md
+
+# Other
+phpunit.xml
+.editorconfig
+docker-compose.override.yml
